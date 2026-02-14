@@ -46,14 +46,14 @@ export function QAList({ meetingId, items, type }: QAListProps) {
         <div className="rounded-lg border bg-muted/30 p-3 space-y-3 animate-in fade-in slide-in-from-top-2">
           <Input 
             autoFocus
-            placeholder="Type your question..."
+            placeholder="Type je vraag..."
             value={newQuestion}
             onChange={(e) => setNewQuestion(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
           />
           <div className="flex justify-end gap-2">
-            <Button size="sm" variant="ghost" onClick={() => setIsAdding(false)}>Cancel</Button>
-            <Button size="sm" onClick={handleAdd}>Add</Button>
+            <Button size="sm" variant="ghost" onClick={() => setIsAdding(false)}>Annuleren</Button>
+            <Button size="sm" onClick={handleAdd}>Toevoegen</Button>
           </div>
         </div>
       ) : (
@@ -64,7 +64,7 @@ export function QAList({ meetingId, items, type }: QAListProps) {
           onClick={() => setIsAdding(true)}
         >
           <Plus className="mr-2 h-3.5 w-3.5" />
-          Add Question
+          Vraag Toevoegen
         </Button>
       )}
     </div>
@@ -88,7 +88,7 @@ function QAItemCard({ item, onUpdate, onDelete }: { item: QaItem, onUpdate: (d: 
           {(isExpanded || item.answer) ? (
             <div className="pt-2 border-t mt-2">
               <Textarea 
-                placeholder="Answer..."
+                placeholder="Antwoord..."
                 className="min-h-[60px] resize-none text-sm text-muted-foreground border-0 p-0 focus-visible:ring-0 bg-transparent"
                 value={item.answer || ""}
                 onChange={(e) => onUpdate({ answer: e.target.value })}
@@ -99,7 +99,7 @@ function QAItemCard({ item, onUpdate, onDelete }: { item: QaItem, onUpdate: (d: 
               onClick={() => setIsExpanded(true)}
               className="text-xs text-muted-foreground hover:text-primary transition-colors"
             >
-              + Add Answer
+              + Antwoord Toevoegen
             </button>
           )}
         </div>

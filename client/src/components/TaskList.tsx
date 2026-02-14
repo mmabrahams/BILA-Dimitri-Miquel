@@ -31,7 +31,7 @@ export function TaskList({ meetingId, tasks }: TaskListProps) {
     <div className="space-y-4">
       <form onSubmit={handleAdd} className="flex gap-2">
         <Input 
-          placeholder="Add a new task..." 
+          placeholder="Nieuw actiepunt..." 
           value={newTask}
           onChange={(e) => setNewTask(e.target.value)}
           className="flex-1"
@@ -74,7 +74,7 @@ export function TaskList({ meetingId, tasks }: TaskListProps) {
         
         {tasks.length === 0 && (
           <div className="text-center py-8 text-muted-foreground text-sm">
-            No action items yet.
+            Nog geen actiepunten.
           </div>
         )}
       </div>

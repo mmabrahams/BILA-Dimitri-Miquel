@@ -119,11 +119,11 @@ ${meeting.qaItems?.map(qa => `- Q: ${qa.question}\n  A: ${qa.answer}`).join('\n'
           <div className="flex items-center gap-2">
             <Button variant="outline" onClick={handleExport}>
               <Share2 className="mr-2 h-4 w-4" />
-              Export
+              Exporteren
             </Button>
             <Button onClick={handleSubmit(onSave)} disabled={updateMeeting.isPending}>
               {updateMeeting.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-              Save Changes
+              Opslaan
             </Button>
           </div>
         </div>
@@ -136,47 +136,47 @@ ${meeting.qaItems?.map(qa => `- Q: ${qa.question}\n  A: ${qa.answer}`).join('\n'
             <div className="bg-card rounded-2xl border shadow-sm p-6 space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted-foreground">Date</label>
+                  <label className="text-sm font-medium text-muted-foreground">Datum</label>
                   <Input type="date" {...register("date")} />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted-foreground">Current Status</label>
-                  <Input {...register("status")} placeholder="e.g. On Track, Need Help" />
+                  <label className="text-sm font-medium text-muted-foreground">Status & voortgang</label>
+                  <Input {...register("status")} placeholder="bijv. Op schema, hulp nodig" />
                 </div>
               </div>
               
               {isStartOfWeek ? (
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">Weekly Plan Summary</label>
+                  <label className="text-sm font-medium text-foreground">Plan deze week</label>
                   <Textarea 
                     {...register("weeklyPlanSummary")} 
-                    placeholder="What are the main goals for this week?"
+                    placeholder="Wat zijn de belangrijkste doelen voor deze week?"
                     className="min-h-[120px] resize-none"
                   />
                 </div>
               ) : (
                 <>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-foreground">What went well?</label>
+                    <label className="text-sm font-medium text-foreground">Resultaat deze week</label>
                     <Textarea 
                       {...register("reviewSuccess")} 
-                      placeholder="Achievements and wins..."
+                      placeholder="Wat is er gelukt?"
                       className="min-h-[100px] resize-none"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-foreground">Obstacles & Challenges</label>
+                    <label className="text-sm font-medium text-foreground">Obstakels</label>
                     <Textarea 
                       {...register("reviewObstacles")} 
-                      placeholder="What blocked you?"
+                      placeholder="Waar liep je tegenaan?"
                       className="min-h-[100px] resize-none"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-foreground">Actions for Next Week</label>
+                    <label className="text-sm font-medium text-foreground">Actiepunten volgende week</label>
                     <Textarea 
                       {...register("nextWeekActions")} 
-                      placeholder="What needs to happen next?"
+                      placeholder="Wat moet er nu gebeuren?"
                       className="min-h-[100px] resize-none"
                     />
                   </div>
@@ -188,7 +188,7 @@ ${meeting.qaItems?.map(qa => `- Q: ${qa.question}\n  A: ${qa.answer}`).join('\n'
             <div className="bg-card rounded-2xl border shadow-sm p-6">
               <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
                 <Check className="h-5 w-5 text-primary" />
-                Action Items
+                Actiepunten
               </h3>
               <TaskList meetingId={meetingId} tasks={meeting.tasks} />
             </div>
@@ -197,18 +197,18 @@ ${meeting.qaItems?.map(qa => `- Q: ${qa.question}\n  A: ${qa.answer}`).join('\n'
           {/* Right Column: Q&A */}
           <div className="lg:col-span-1 space-y-8">
             <div className="bg-card rounded-2xl border shadow-sm p-6 h-full flex flex-col">
-              <h3 className="font-semibold text-lg mb-6">Discussion Points</h3>
+              <h3 className="font-semibold text-lg mb-6">Bespreekpunten</h3>
               
               <div className="space-y-8 flex-1">
                 <div>
-                  <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Supervisor Questions</h4>
+                  <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Vragen van stagebegeleider</h4>
                   <QAList meetingId={meetingId} items={meeting.qaItems.filter(i => i.type === 'SUPERVISOR')} type="SUPERVISOR" />
                 </div>
                 
                 <Separator />
                 
                 <div>
-                  <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">My Questions</h4>
+                  <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Mijn vragen</h4>
                   <QAList meetingId={meetingId} items={meeting.qaItems.filter(i => i.type === 'ME')} type="ME" />
                 </div>
               </div>

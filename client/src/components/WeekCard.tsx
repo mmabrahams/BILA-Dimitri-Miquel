@@ -72,7 +72,7 @@ export function WeekCard({ week }: WeekCardProps) {
             <Link href={`/meetings/${startMeeting.id}`} className="flex items-center justify-between p-3 rounded-lg hover:bg-background hover:shadow-sm transition-all group/item">
               <div className="flex items-center gap-3">
                 <div className="h-2 w-2 rounded-full bg-blue-500" />
-                <span className="font-medium text-sm">Start of Week</span>
+                <span className="font-medium text-sm">Begin van de week</span>
               </div>
               <ArrowRight className="h-4 w-4 text-muted-foreground opacity-50 group-hover/item:opacity-100 group-hover/item:translate-x-1 transition-all" />
             </Link>
@@ -84,10 +84,10 @@ export function WeekCard({ week }: WeekCardProps) {
             >
               <div className="flex items-center gap-3">
                 <div className="h-2 w-2 rounded-full bg-muted-foreground/30" />
-                <span className="font-medium text-sm">Plan Week</span>
+                <span className="font-medium text-sm">Week Plannen</span>
               </div>
               <div className="text-xs font-semibold px-2 py-1 rounded bg-muted group-hover/btn:bg-primary/10 transition-colors">
-                Create
+                Aanmaken
               </div>
             </button>
           )}
@@ -99,7 +99,7 @@ export function WeekCard({ week }: WeekCardProps) {
             <Link href={`/meetings/${endMeeting.id}`} className="flex items-center justify-between p-3 rounded-lg hover:bg-background hover:shadow-sm transition-all group/item">
               <div className="flex items-center gap-3">
                 <div className="h-2 w-2 rounded-full bg-green-500" />
-                <span className="font-medium text-sm">End of Week</span>
+                <span className="font-medium text-sm">Einde van de week</span>
               </div>
               <ArrowRight className="h-4 w-4 text-muted-foreground opacity-50 group-hover/item:opacity-100 group-hover/item:translate-x-1 transition-all" />
             </Link>
@@ -111,10 +111,10 @@ export function WeekCard({ week }: WeekCardProps) {
             >
               <div className="flex items-center gap-3">
                 <div className="h-2 w-2 rounded-full bg-muted-foreground/30" />
-                <span className="font-medium text-sm">Review Week</span>
+                <span className="font-medium text-sm">Week Evalueren</span>
               </div>
               <div className="text-xs font-semibold px-2 py-1 rounded bg-muted group-hover/btn:bg-primary/10 transition-colors">
-                Create
+                Aanmaken
               </div>
             </button>
           )}

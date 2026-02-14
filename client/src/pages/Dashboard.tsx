@@ -64,10 +64,10 @@ export default function Dashboard() {
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
         <div>
           <h1 className="text-3xl font-display font-bold tracking-tight text-foreground">
-            Weekly Overview
+            Wekelijks Overzicht
           </h1>
           <p className="text-muted-foreground mt-1">
-            Track your internship progress, plan meetings, and review goals.
+            Houd je stagevoortgang bij, plan bijeenkomsten en evalueer doelen.
           </p>
         </div>
         
@@ -75,20 +75,20 @@ export default function Dashboard() {
           <DialogTrigger asChild>
             <Button size="lg" className="shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all">
               <Plus className="mr-2 h-4 w-4" />
-              New Week
+              Nieuwe Week
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
-              <DialogTitle>Start a New Week</DialogTitle>
+              <DialogTitle>Start een Nieuwe Week</DialogTitle>
               <DialogDescription>
-                Create a new week container to organize your meetings.
+                Maak een nieuwe week aan om je bijeenkomsten te organiseren.
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit(onSubmit)}>
               <div className="grid gap-4 py-4">
                 <div className="grid gap-2">
-                  <Label htmlFor="weekNumber">Week Number</Label>
+                  <Label htmlFor="weekNumber">Weeknummer</Label>
                   <Input
                     id="weekNumber"
                     type="number"
@@ -101,7 +101,7 @@ export default function Dashboard() {
               </div>
               <DialogFooter>
                 <Button type="submit" disabled={createWeek.isPending}>
-                  {createWeek.isPending ? "Creating..." : "Create Week"}
+                  {createWeek.isPending ? "Aanmaken..." : "Week Aanmaken"}
                 </Button>
               </DialogFooter>
             </form>
@@ -118,16 +118,16 @@ export default function Dashboard() {
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-muted">
             <CalendarDays className="h-8 w-8 text-muted-foreground" />
           </div>
-          <h3 className="mt-4 text-xl font-semibold">No weeks tracked yet</h3>
+          <h3 className="mt-4 text-xl font-semibold">Nog geen weken bijgehouden</h3>
           <p className="text-muted-foreground mt-2 max-w-sm mx-auto">
-            Get started by creating your first week to track meetings and progress.
+            Begin door je eerste week aan te maken om bijeenkomsten en voortgang bij te houden.
           </p>
           <Button 
             className="mt-6" 
             variant="secondary"
             onClick={() => setOpen(true)}
           >
-            Create Week 1
+            Maak Week 1 aan
           </Button>
         </div>
       ) : (
