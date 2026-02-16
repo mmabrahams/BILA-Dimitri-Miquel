@@ -37,6 +37,19 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
+  app.put(api.weeks.update.path, async (req, res) => {
+    try {
+      const input = api.weeks.update.input.parse(req.body);
+      const week = await storage.updateWeek(Number(req.params.id), input);
+      res.json(week);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      throw err;
+    }
+  });
+
   // === Meetings ===
   app.get(api.meetings.get.path, async (req, res) => {
     const meeting = await storage.getMeeting(Number(req.params.id));

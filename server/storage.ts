@@ -37,7 +37,7 @@ export interface IStorage {
 
 export class DatabaseStorage implements IStorage {
   async getWeeks(): Promise<WeekWithMeetings[]> {
-    const allWeeks = await db.select().from(weeks).orderBy(desc(weeks.weekNumber));
+    const allWeeks = await db.select().from(weeks).orderBy(weeks.weekNumber);
     const allMeetings = await db.select().from(meetings);
 
     return allWeeks.map(week => ({
@@ -53,6 +53,14 @@ export class DatabaseStorage implements IStorage {
 
   async createWeek(insertWeek: InsertWeek): Promise<Week> {
     const [week] = await db.insert(weeks).values(insertWeek).returning();
+    return week;
+  }
+
+  async updateWeek(id: number, updates: Partial<InsertWeek>): Promise<Week> {
+    const [week] = await db.update(weeks)
+      .set(updates)
+      .where(eq(weeks.id, id))
+      .returning();
     return week;
   }
 

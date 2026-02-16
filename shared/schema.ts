@@ -9,6 +9,7 @@ export const weeks = pgTable("weeks", {
   id: serial("id").primaryKey(),
   weekNumber: integer("week_number").notNull().unique(), // e.g. 1, 2, 3...
   startDate: timestamp("start_date").defaultNow(),
+  isCompleted: boolean("is_completed").default(false),
 });
 
 export const meetings = pgTable("meetings", {
