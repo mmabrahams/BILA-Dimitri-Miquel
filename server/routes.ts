@@ -61,7 +61,10 @@ export async function registerRoutes(
 
   app.post(api.meetings.create.path, async (req, res) => {
     try {
-      const input = api.meetings.create.input.parse(req.body);
+      const bodySchema = api.meetings.create.input.extend({
+        date: z.coerce.date(),
+      });
+      const input = bodySchema.parse(req.body);
       const meeting = await storage.createMeeting(input);
       res.status(201).json(meeting);
     } catch (err) {

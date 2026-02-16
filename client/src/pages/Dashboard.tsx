@@ -28,85 +28,52 @@ type CreateWeekForm = z.infer<typeof createWeekSchema>;
 
 export default function Dashboard() {
   const { data: weeks, isLoading } = useWeeks();
-  const createWeek = useCreateWeek();
-  const [open, setOpen] = useState(false);
+  const updateWeek = useUpdateWeek();
   const { toast } = useToast();
-  
-  const { register, handleSubmit, formState: { errors }, reset } = useForm<CreateWeekForm>({
-    resolver: zodResolver(createWeekSchema),
-    defaultValues: {
-      weekNumber: weeks ? weeks.length + 1 : 1
-    }
-  });
 
-  const onSubmit = (data: CreateWeekForm) => {
-    createWeek.mutate(
-      { weekNumber: data.weekNumber },
-      {
-        onSuccess: () => {
-          setOpen(false);
-          reset();
-          toast({ title: "Week created successfully" });
-        },
-        onError: (err) => {
-          toast({ 
-            title: "Failed to create week", 
-            description: err.message,
-            variant: "destructive" 
-          });
-        }
-      }
-    );
-  };
+  const openTasks = weeks?.flatMap(w => 
+    w.meetings?.flatMap(m => 
+      m.tasks?.filter(t => !t.done).map(t => ({ ...t, weekNumber: w.weekNumber, meetingId: m.id })) || []
+    ) || []
+  ) || [];
 
   return (
     <Layout>
-      <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+      <div className="space-y-8 mb-8">
         <div>
           <h1 className="text-3xl font-display font-bold tracking-tight text-foreground">
             Wekelijks Overzicht
           </h1>
           <p className="text-muted-foreground mt-1">
-            Houd je stagevoortgang bij, plan bijeenkomsten en evalueer doelen.
+            Houd je stagevoortgang bij, plan bijeenkomsten en evalueer doelen voor je 20-weekse stage.
           </p>
         </div>
-        
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger asChild>
-            <Button size="lg" className="shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all">
-              <Plus className="mr-2 h-4 w-4" />
-              Nieuwe Week
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-[425px]">
-            <DialogHeader>
-              <DialogTitle>Start een Nieuwe Week</DialogTitle>
-              <DialogDescription>
-                Maak een nieuwe week aan om je bijeenkomsten te organiseren.
-              </DialogDescription>
-            </DialogHeader>
-            <form onSubmit={handleSubmit(onSubmit)}>
-              <div className="grid gap-4 py-4">
-                <div className="grid gap-2">
-                  <Label htmlFor="weekNumber">Weeknummer</Label>
-                  <Input
-                    id="weekNumber"
-                    type="number"
-                    {...register("weekNumber")}
-                  />
-                  {errors.weekNumber && (
-                    <span className="text-sm text-destructive">{errors.weekNumber.message}</span>
-                  )}
-                </div>
-              </div>
-              <DialogFooter>
-                <Button type="submit" disabled={createWeek.isPending}>
-                  {createWeek.isPending ? "Aanmaken..." : "Week Aanmaken"}
-                </Button>
-              </DialogFooter>
-            </form>
-          </DialogContent>
-        </Dialog>
+
+        {openTasks.length > 0 && (
+          <div className="bg-card rounded-2xl border shadow-sm p-6">
+            <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold">
+                {openTasks.length}
+              </span>
+              Openstaande Actiepunten
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {openTasks.slice(0, 6).map((task) => (
+                <Link 
+                  key={task.id} 
+                  href={`/meetings/${task.meetingId}`}
+                  className="flex items-center gap-3 p-3 rounded-xl border bg-muted/30 hover:bg-muted/50 transition-colors group"
+                >
+                  <div className="h-2 w-2 rounded-full bg-primary" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium truncate">{task.title}</p>
+                    <p className="text-xs text-muted-foreground">Week {task.weekNumber}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {isLoading ? (

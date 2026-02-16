@@ -1,10 +1,12 @@
 import { WeekWithMeetings } from "@shared/schema";
 import { format } from "date-fns";
-import { CalendarDays, ArrowRight, CheckCircle2, Circle } from "lucide-react";
+import { CalendarDays, ArrowRight, CheckCircle2, Circle, CheckCircle } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { useCreateMeeting } from "@/hooks/use-meetings";
+import { useUpdateWeek } from "@/hooks/use-weeks";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 interface WeekCardProps {
   week: WeekWithMeetings;
@@ -13,6 +15,7 @@ interface WeekCardProps {
 export function WeekCard({ week }: WeekCardProps) {
   const { toast } = useToast();
   const createMeeting = useCreateMeeting();
+  const updateWeek = useUpdateWeek();
 
   const startMeeting = week.meetings.find(m => m.type === "START");
   const endMeeting = week.meetings.find(m => m.type === "END");
@@ -22,8 +25,8 @@ export function WeekCard({ week }: WeekCardProps) {
       {
         weekId: week.id,
         type,
-        date: new Date(), // Default to today
-        status: "Draft",
+        date: new Date().toISOString(), // Use ISO string
+        status: "Concept",
       },
       {
         onSuccess: (data) => {
@@ -31,8 +34,8 @@ export function WeekCard({ week }: WeekCardProps) {
         },
         onError: () => {
           toast({
-            title: "Error",
-            description: "Failed to create meeting",
+            title: "Fout",
+            description: "Niet gelukt om bijeenkomst aan te maken",
             variant: "destructive",
           });
         },
@@ -40,29 +43,53 @@ export function WeekCard({ week }: WeekCardProps) {
     );
   };
 
+  const toggleCompleted = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    updateWeek.mutate({
+      id: week.id,
+      isCompleted: !week.isCompleted
+    });
+  };
+
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="group relative overflow-hidden rounded-2xl border bg-card p-6 shadow-sm transition-all hover:shadow-md"
+      className={cn(
+        "group relative overflow-hidden rounded-2xl border bg-card p-6 shadow-sm transition-all hover:shadow-md",
+        week.isCompleted && "bg-green-50/30 border-green-200"
+      )}
     >
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary font-display font-bold text-xl">
+          <div className={cn(
+            "flex h-10 w-10 items-center justify-center rounded-xl font-display font-bold text-xl transition-colors",
+            week.isCompleted ? "bg-green-500 text-white" : "bg-primary/10 text-primary"
+          )}>
             {week.weekNumber}
           </div>
           <div>
             <h3 className="font-semibold text-lg leading-none">Week {week.weekNumber}</h3>
             {week.startDate && (
               <p className="text-sm text-muted-foreground mt-1">
-                Started {format(new Date(week.startDate), "MMM d, yyyy")}
+                Gestart op {format(new Date(week.startDate), "d MMM yyyy")}
               </p>
             )}
           </div>
         </div>
-        <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-          {/* Optional actions for the week itself */}
-        </div>
+        
+        <button 
+          onClick={toggleCompleted}
+          className={cn(
+            "h-8 w-8 flex items-center justify-center rounded-full border transition-all",
+            week.isCompleted 
+              ? "bg-green-500 border-green-500 text-white" 
+              : "border-muted-foreground/20 text-muted-foreground/20 hover:border-green-500 hover:text-green-500"
+          )}
+        >
+          <CheckCircle className="h-5 w-5" />
+        </button>
       </div>
 
       <div className="space-y-3">
