@@ -1,4 +1,4 @@
-import { useWeeks, useCreateWeek } from "@/hooks/use-weeks";
+import { useWeeks, useCreateWeek, useUpdateWeek } from "@/hooks/use-weeks";
 import Layout from "@/components/Layout";
 import { WeekCard } from "@/components/WeekCard";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { Link } from "wouter";
 
 const createWeekSchema = z.object({
   weekNumber: z.coerce.number().min(1, "Week number must be at least 1"),
