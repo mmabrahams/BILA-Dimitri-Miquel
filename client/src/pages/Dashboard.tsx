@@ -28,13 +28,14 @@ const createWeekSchema = z.object({
 type CreateWeekForm = z.infer<typeof createWeekSchema>;
 
 export default function Dashboard() {
+  const [open, setOpen] = useState(false);
   const { data: weeks, isLoading } = useWeeks();
   const updateWeek = useUpdateWeek();
   const { toast } = useToast();
 
   const openTasks = weeks?.flatMap(w => 
     w.meetings?.flatMap(m => 
-      m.tasks?.filter(t => !t.done).map(t => ({ ...t, weekNumber: w.weekNumber, meetingId: m.id })) || []
+      m.tasks?.filter((t: any) => !t.done).map((t: any) => ({ ...t, weekNumber: w.weekNumber, meetingId: m.id })) || []
     ) || []
   ) || [];
 

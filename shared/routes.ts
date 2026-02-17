@@ -29,7 +29,7 @@ export const api = {
       method: 'GET' as const,
       path: '/api/weeks' as const,
       responses: {
-        200: z.array(z.custom<typeof weeks.$inferSelect & { meetings: typeof meetings.$inferSelect[] }>()),
+        200: z.array(z.custom<typeof weeks.$inferSelect & { meetings: (typeof meetings.$inferSelect & { tasks: typeof tasks.$inferSelect[] })[] }>()),
       },
     },
     create: {

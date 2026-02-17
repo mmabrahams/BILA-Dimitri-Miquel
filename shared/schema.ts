@@ -99,5 +99,5 @@ export type MeetingWithDetails = Meeting & {
 };
 
 export type WeekWithMeetings = Week & {
-  meetings: Meeting[];
+  meetings: (Meeting & { tasks: Task[] })[];
 };

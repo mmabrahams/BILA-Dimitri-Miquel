@@ -39,11 +39,18 @@ export class DatabaseStorage implements IStorage {
   async getWeeks(): Promise<WeekWithMeetings[]> {
     const allWeeks = await db.select().from(weeks).orderBy(weeks.weekNumber);
     const allMeetings = await db.select().from(meetings);
+    const allTasks = await db.select().from(tasks);
 
-    return allWeeks.map(week => ({
-      ...week,
-      meetings: allMeetings.filter(m => m.weekId === week.id)
-    }));
+    return allWeeks.map(week => {
+      const weekMeetings = allMeetings.filter(m => m.weekId === week.id);
+      return {
+        ...week,
+        meetings: weekMeetings.map(meeting => ({
+          ...meeting,
+          tasks: allTasks.filter(t => t.meetingId === meeting.id)
+        }))
+      };
+    });
   }
 
   async getWeekByNumber(weekNumber: number): Promise<Week | undefined> {

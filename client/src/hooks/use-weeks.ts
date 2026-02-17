@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, buildUrl, type WeekWithMeetings } from "@shared/routes";
-import { type InsertWeek } from "@shared/schema";
+import { api, buildUrl } from "@shared/routes";
+import { type InsertWeek, type WeekWithMeetings } from "@shared/schema";
 
 export function useWeeks() {
   return useQuery({
