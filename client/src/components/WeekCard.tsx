@@ -25,7 +25,7 @@ export function WeekCard({ week }: WeekCardProps) {
       {
         weekId: week.id,
         type,
-        date: new Date().toISOString(), // Use ISO string
+        date: new Date(),
         status: "Concept",
       },
       {
@@ -58,7 +58,7 @@ export function WeekCard({ week }: WeekCardProps) {
       animate={{ opacity: 1, y: 0 }}
       className={cn(
         "group relative overflow-hidden rounded-2xl border bg-card p-6 shadow-sm transition-all hover:shadow-md",
-        week.isCompleted && "bg-green-50/30 border-green-200"
+        week.isCompleted ? "bg-green-50 dark:bg-green-900/10 border-green-200 dark:border-green-800" : "bg-card"
       )}
     >
       <div className="flex items-center justify-between mb-6">
