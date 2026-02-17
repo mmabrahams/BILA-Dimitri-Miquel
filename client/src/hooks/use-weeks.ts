@@ -34,6 +34,25 @@ export function useCreateWeek() {
   });
 }
 
+export function useUpdateWeek() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, ...data }: { id: number } & Partial<InsertWeek>) => {
+      const url = buildUrl(api.weeks.update.path, { id });
+      const res = await fetch(url, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error("Failed to update week");
+      return api.weeks.update.responses[200].parse(await res.json());
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.weeks.list.path] });
+    },
+  });
+}
+
 export function useDeleteWeek() {
   const queryClient = useQueryClient();
   return useMutation({
