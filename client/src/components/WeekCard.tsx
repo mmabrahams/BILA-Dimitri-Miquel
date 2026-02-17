@@ -71,11 +71,6 @@ export function WeekCard({ week }: WeekCardProps) {
           </div>
           <div>
             <h3 className="font-semibold text-lg leading-none">Week {week.weekNumber}</h3>
-            {week.startDate && (
-              <p className="text-sm text-muted-foreground mt-1">
-                Gestart op {format(new Date(week.startDate), "d MMM yyyy")}
-              </p>
-            )}
           </div>
         </div>
         

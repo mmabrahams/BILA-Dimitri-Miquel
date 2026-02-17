@@ -201,7 +201,7 @@ ${meeting.qaItems?.map(qa => `- Q: ${qa.question}\n  A: ${qa.answer}`).join('\n'
               
               <div className="space-y-8 flex-1">
                 <div>
-                  <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Vragen van stagebegeleider</h4>
+                  <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Vragen van Dimitri</h4>
                   <QAList meetingId={meetingId} items={meeting.qaItems.filter(i => i.type === 'SUPERVISOR')} type="SUPERVISOR" />
                 </div>
                 
