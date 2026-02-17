@@ -43,6 +43,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
           
           <div className="ml-auto flex items-center space-x-4">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/10">
+              <div className="h-2 w-2 rounded-full bg-green-500" />
+              <span className="text-xs font-semibold text-primary">Dimitri</span>
+            </div>
             <div className="relative hidden md:block">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <input
